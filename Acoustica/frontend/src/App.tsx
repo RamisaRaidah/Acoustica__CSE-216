@@ -12,6 +12,7 @@ import Topbar from '@/components/topbar/Topbar';
 import MusicPlayer from '@/components/music_player/MusicPlayer';
 import Scrollbar from '@/components/scrollbar/Scrollbar';
 
+import Home from '@/pages/home/Home.tsx';
 import SignIn from '@/pages/auth/sign_in/Sign_in.tsx';
 import SignUp from '@/pages/auth/sign_up/Sign_up.tsx';
 import SignOut from '@/pages/auth/sign_out/Sign_out.tsx';
@@ -60,12 +61,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<Navigate to={'/dashboard'} replace />} />
+        <Route path='/' element={<Navigate to={'/home'} replace />} />
+        <Route path="/home" element={<PublicOnlyRoute><Home /></PublicOnlyRoute>} />
         <Route path="/sign-in" element={<PublicOnlyRoute><SignIn /></PublicOnlyRoute>} />
         <Route path="/sign-up" element={<PublicOnlyRoute><SignUp /></PublicOnlyRoute>} />
         <Route path="/onboarding" element={<ProtectedRoute requireOnboarding={false}><Onboarding /></ProtectedRoute>} />
         <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPassword/></PublicOnlyRoute>}/>
         <Route path="/reset-password" element={<PublicOnlyRoute><ResetPassword/></PublicOnlyRoute>}/>
+        {!user && <Route path="/about-us" element={<PublicOnlyRoute><AboutUs /></PublicOnlyRoute>} />}
 
         <Route element={
             <NotificationProvider>
@@ -89,13 +92,12 @@ function App() {
           <Route path="/my-profile" element={<ProtectedRoute requireOnboarding={true}><MyProfile /></ProtectedRoute>} />
           <Route path="/sign-out" element={<ProtectedRoute requireOnboarding={false}><SignOut /></ProtectedRoute>} />
           <Route path="/update/account" element={<ProtectedRoute requireOnboarding={true}><UpdateAccount /></ProtectedRoute>} />
+          <Route path="/about-us" element={<ProtectedRoute requireOnboarding={true}><AboutUs /></ProtectedRoute>} />
           
           <Route path="/artists" element={<ProtectedRoute requireOnboarding={true}><Artists /></ProtectedRoute>} />
           <Route path="/artists/:artist_id" element={<ProtectedRoute requireOnboarding={true}><ArtistProfile /></ProtectedRoute>} />
           <Route path="/delete/account" element={<ProtectedRoute requireOnboarding={true}><DeleteAccount /></ProtectedRoute>} />
           <Route path="/change/password" element={<ProtectedRoute requireOnboarding={true}><ChangePassword /></ProtectedRoute>} />
-          <Route path="/about-us" element={<ProtectedRoute requireOnboarding={true}><AboutUs /></ProtectedRoute>} />
-
     
           <Route path="/plans" element={<ProtectedRoute requireOnboarding={true} allowedRoles={["listener"]}><Plans /></ProtectedRoute>} />
           <Route path="/plan-details/:plan_id" element={<ProtectedRoute requireOnboarding={true} allowedRoles={["listener"]}><PlanDetails /></ProtectedRoute>} />
