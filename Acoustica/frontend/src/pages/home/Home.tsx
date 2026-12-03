@@ -18,7 +18,7 @@ function Home() {
                 </button>
 
                 <button onClick={() => navigate('/sign-in')}>
-                    Login
+                    Sign In
                 </button>
 
                 <button onClick={() => navigate('/about-us')}>
