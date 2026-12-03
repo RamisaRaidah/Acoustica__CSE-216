@@ -1,0 +1,29 @@
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Python virtual environments and bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Test, type-checking, and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases and Flask instance data
+instance/
+database/instance/*.db
+*.sqlite
+*.sqlite3
+
+# Local tooling and logs
+.vscode/
+.idea/
+*.log
+.DS_Store

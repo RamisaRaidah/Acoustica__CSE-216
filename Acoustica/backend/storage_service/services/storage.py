@@ -20,7 +20,7 @@ STORAGE_SECRET_KEY = os.getenv('STORAGE_SECRET_KEY')
 STORAGE_BUCKET = os.getenv('STORAGE_BUCKET')
 STORAGE_REGION = os.getenv('STORAGE_REGION')
 
-if not all([STORAGE_ENDPOINT, STORAGE_ACCESS_KEY, STORAGE_SECRET_KEY, STORAGE_BUCKET]):
+if not all([STORAGE_ENDPOINT, STORAGE_ACCESS_KEY, STORAGE_SECRET_KEY, STORAGE_BUCKET, STORAGE_REGION]):
     logging.error("Missing storage configuration in environment variables!")
     raise ValueError("Storage configuration incomplete. Check your .env file.")
 

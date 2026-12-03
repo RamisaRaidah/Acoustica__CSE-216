@@ -23,9 +23,8 @@ logging.basicConfig(
     stream=sys.stdout
 )
 
-logging.info("This is a test log")
-
 app = Flask(__name__)
+
 CORS(app, resources={
     r"/*": {
         "origins": "*", 
