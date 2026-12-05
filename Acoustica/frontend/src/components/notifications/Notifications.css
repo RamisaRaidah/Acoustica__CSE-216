@@ -163,6 +163,27 @@ html.dark .notification-item {
 }
 
 @media (max-width: 768px) {
+    .notification-bell {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0.55rem;
+        border-radius: 0.5rem;
+    }
+
+    .notification-bell img {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+
+    .notification-badge {
+        top: 0.2rem;
+        right: 0.2rem;
+        min-width: 1.1rem;
+        height: 1.1rem;
+        padding-inline: 0.2rem;
+        font-size: 0.65rem;
+    }
+
     .notification-dropdown {
         position: fixed;
         top: 4.75rem;

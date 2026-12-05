@@ -65,6 +65,7 @@ function App() {
         <Route path="/home" element={<PublicOnlyRoute><Home /></PublicOnlyRoute>} />
         <Route path="/sign-in" element={<PublicOnlyRoute><SignIn /></PublicOnlyRoute>} />
         <Route path="/sign-up" element={<PublicOnlyRoute><SignUp /></PublicOnlyRoute>} />
+        <Route path="/sign-out" element={<SignOut />} />
         <Route path="/onboarding" element={<ProtectedRoute requireOnboarding={false}><Onboarding /></ProtectedRoute>} />
         <Route path="/forgot-password" element={<PublicOnlyRoute><ForgotPassword/></PublicOnlyRoute>}/>
         <Route path="/reset-password" element={<PublicOnlyRoute><ResetPassword/></PublicOnlyRoute>}/>
@@ -90,7 +91,6 @@ function App() {
         }>
           <Route path="/dashboard" element={<ProtectedRoute requireOnboarding={true}><Dashboard /></ProtectedRoute>} />
           <Route path="/my-profile" element={<ProtectedRoute requireOnboarding={true}><MyProfile /></ProtectedRoute>} />
-          <Route path="/sign-out" element={<ProtectedRoute requireOnboarding={false}><SignOut /></ProtectedRoute>} />
           <Route path="/update/account" element={<ProtectedRoute requireOnboarding={true}><UpdateAccount /></ProtectedRoute>} />
           <Route path="/about-us" element={<ProtectedRoute requireOnboarding={true}><AboutUs /></ProtectedRoute>} />
           

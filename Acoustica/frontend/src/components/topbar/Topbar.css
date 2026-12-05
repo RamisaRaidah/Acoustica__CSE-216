@@ -541,8 +541,19 @@
     height: 2.15rem;
   }
 
+  .profile_picture {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.3rem;
+  }
+
   .profile_dropdown {
-    min-width: min(12rem, calc(100vw - 1.5rem));
+    min-width: min(15rem, calc(100vw - 1.5rem));
+  }
+
+  .profile-dropdown-option {
+    padding: 0.85rem 1rem;
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
   }
 
   #topbar .search_wrapper {

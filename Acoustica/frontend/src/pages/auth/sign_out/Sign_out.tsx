@@ -24,7 +24,7 @@ function SignOut() {
 
             document.cookie = 'jwt=; path=/; SameSite=Strict; Max-Age=0';
 
-            navigate('/home');
+            navigate('/home', { replace: true });
         }
         }
 
