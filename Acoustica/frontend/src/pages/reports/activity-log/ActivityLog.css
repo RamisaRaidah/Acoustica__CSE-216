@@ -288,3 +288,24 @@
 .dark .al-row:hover {
     background: rgba(224, 123, 42, 0.07);
 }
+
+@media (max-width: 900px) {
+    .al-table {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+    }
+
+    .al-table-head,
+    .al-row {
+        min-width: 50rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .al-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}

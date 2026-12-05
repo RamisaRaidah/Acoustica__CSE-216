@@ -576,3 +576,28 @@
 .lib-see-all-btn:hover::after {
     width: 100%;
 }
+
+@media (max-width: 768px) {
+    .lib-top-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .lib-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .lib-play-btn,
+    #library-container .card-play-btn {
+        width: 2.3rem;
+        height: 2.3rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .lib-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

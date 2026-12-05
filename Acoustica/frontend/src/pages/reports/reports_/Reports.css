@@ -381,3 +381,24 @@
     color: #e07b2a;
     text-decoration: underline;
 }
+
+@media (max-width: 900px) {
+    .rp-table {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+    }
+
+    .rp-table-head,
+    .rp-row {
+        min-width: 52rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .rp-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}

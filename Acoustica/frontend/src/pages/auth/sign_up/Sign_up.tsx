@@ -95,7 +95,7 @@ function SignUp(){
             </div>
 
             <div className="auth-left">
-                <Typewriter lines={["Discover", "your", "new favourites"]}></Typewriter>
+                <Typewriter lines={["Let the", "rhythm of", "your life soar"]} />
             </div>
 
             <div className="auth-card">

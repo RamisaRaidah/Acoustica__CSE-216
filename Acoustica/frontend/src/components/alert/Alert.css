@@ -133,3 +133,20 @@
 .alert-cancel:active {
     transform: translateY(0);
 }
+
+@media (max-width: 480px) {
+    .alert-box {
+        min-width: 0;
+        width: calc(100vw - 1.5rem);
+    }
+
+    .alert-actions {
+        gap: 0.65rem;
+    }
+
+    .alert-ok,
+    .alert-cancel {
+        flex: 1;
+        padding-inline: 0.75rem;
+    }
+}

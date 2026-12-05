@@ -180,6 +180,26 @@
     transform: scale(1.01);
 }
 
+@media (max-width: 768px) {
+    #create-playlist-header {
+        margin-bottom: 2rem;
+    }
+
+    #create-playlist-container #create-playlist-form,
+    #create-playlist-container #create-playlist-form-left-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #create-playlist-container #create-playlist-form-left,
+    #create-playlist-container #create-playlist-form-right,
+    #create-playlist-container #cover-picture-container,
+    #create-playlist-container #create-playlist-form-left-bottom-right {
+        width: 100%;
+        padding-left: 0;
+    }
+}
+
 #create-playlist-container #cover-picture input[type="file"] {
     display: none;
 }

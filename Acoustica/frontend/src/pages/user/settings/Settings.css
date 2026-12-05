@@ -193,3 +193,18 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     transition: transform 0.25s ease;
 }
+
+@media (max-width: 600px) {
+    .settings_overlay {
+        align-items: flex-end;
+    }
+
+    .settings_popup {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        max-height: min(80dvh, 38rem);
+        overflow-y: auto;
+        border-radius: 1rem 1rem 0 0;
+    }
+}

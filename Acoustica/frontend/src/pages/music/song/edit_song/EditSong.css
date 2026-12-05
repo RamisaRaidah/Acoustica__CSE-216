@@ -203,6 +203,25 @@
     box-shadow: 0 0 0 3px rgba(224, 123, 42, 0.12);
 }
 
+@media (max-width: 768px) {
+    #edit-song-header {
+        margin-bottom: 2rem;
+    }
+
+    #edit-song-container #edit-song-form,
+    #edit-song-container #edit-song-form-left-top,
+    #edit-song-container #edit-song-form-left-middle,
+    #edit-song-container #edit-song-form-left-bottom {
+        flex-direction: column;
+    }
+
+    #edit-song-container #edit-song-form-left,
+    #edit-song-container #edit-song-form-right {
+        width: 100%;
+        gap: 1rem;
+    }
+}
+
 #edit-song-container #new-album-button {
     background: none;
     border: none;

@@ -215,6 +215,26 @@
     transform: scale(1.01);
 }
 
+@media (max-width: 768px) {
+    #edit-playlist-header {
+        margin-bottom: 2rem;
+    }
+
+    #edit-playlist-container #edit-playlist-form,
+    #edit-playlist-container #edit-playlist-form-left-bottom {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #edit-playlist-container #edit-playlist-form-left,
+    #edit-playlist-container #edit-playlist-form-right,
+    #edit-playlist-container #cover-picture-container,
+    #edit-playlist-container #edit-playlist-form-left-bottom-right {
+        width: 100%;
+        padding-left: 0;
+    }
+}
+
 #edit-playlist-container #cover-picture input[type="file"] {
     display: none;
 }

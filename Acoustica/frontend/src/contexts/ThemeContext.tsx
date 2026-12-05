@@ -23,7 +23,12 @@ export function ThemeProvider ({ children }: { children: React.ReactNode }) {
         document.documentElement.classList.toggle('dark', next === "dark");
         setTheme(next);
         console.log('Theme set to '+next);
-        await sendTheme(next);
+        try {
+            await sendTheme(next);
+        } catch (error) {
+            // Keep the selected local theme active when the preference API is unavailable.
+            console.error('Failed to save theme preference:', error);
+        }
     }
 
     return (

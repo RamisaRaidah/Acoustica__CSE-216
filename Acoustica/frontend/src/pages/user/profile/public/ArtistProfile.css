@@ -507,3 +507,20 @@
     transform: scale(1.1) translateY(0) !important;
     box-shadow: 0 4px 16px rgba(224, 123, 42, 0.55);
 }
+
+@media (max-width: 768px) {
+    .artist-top,
+    .artist-stats,
+    .artist-content {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .artist-top {
+        gap: 1.25rem;
+    }
+
+    .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

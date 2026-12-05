@@ -461,3 +461,34 @@
     font-size: 2rem;
     margin-right: 0.5rem;
 }
+
+@media (max-width: 768px) {
+    .ld-top-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .ld-song-grid,
+    .ld-artist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .ld-recently-cover {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.4rem;
+    }
+
+    .ld-song-play-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .ld-song-grid,
+    .ld-artist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

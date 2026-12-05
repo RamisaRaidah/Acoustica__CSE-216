@@ -27,6 +27,13 @@ body {
   color: var(--text-color);
 }
 
+/* Keep dimensions predictable when a component changes layout at a breakpoint. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 #content {
   display: block;
   position: fixed;
@@ -47,4 +54,38 @@ body {
 
 .icon {
   filter: var(--icon-filter);
+}
+
+/*
+ * The desktop composition is intentionally left at its original 18/82 split.
+ * At tablet and phone widths the fixed side rail becomes a horizontal rail so
+ * content always has a usable reading width instead of being squeezed beside it.
+ */
+@media (max-width: 768px) {
+  #content {
+    position: fixed;
+    inset: 4.5rem 0 3.875rem;
+    width: 100%;
+    height: auto !important;
+    padding: 1rem max(1rem, env(safe-area-inset-right)) 1.25rem max(1rem, env(safe-area-inset-left));
+    border-radius: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body:has(#music-player) #content {
+    bottom: 8.875rem;
+  }
+
+  .scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  #content {
+    top: 4.25rem;
+    padding-inline: 0.75rem;
+  }
 }

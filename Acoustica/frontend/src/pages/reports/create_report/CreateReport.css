@@ -366,3 +366,22 @@
 .cr_submit:disabled {
     cursor: not-allowed;
 }
+
+@media (max-width: 600px) {
+    .cr_overlay {
+        align-items: flex-end;
+    }
+
+    .cr_popup {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        max-height: min(86dvh, 44rem);
+        overflow-y: auto;
+        border-radius: 1rem 1rem 0 0;
+    }
+
+    .cr_submit {
+        width: min(100%, 20rem);
+    }
+}

@@ -153,6 +153,25 @@
     display: none;
 }
 
+@media (max-width: 768px) {
+    #create-album-header {
+        margin-bottom: 2rem;
+    }
+
+    #create-album-container #create-album-form,
+    #create-album-container #create-album-form-left-middle {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #create-album-container #create-album-form-left,
+    #create-album-container #create-album-form-right,
+    #create-album-container #release-date-container,
+    #create-album-container #visibility-container {
+        width: 100%;
+    }
+}
+
 /* ── FILE INPUT WRAPPER ── */
 
 #create-album-container .file-input-wrapper {

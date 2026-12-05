@@ -751,3 +751,101 @@ img[src=""] {
     opacity: 1;
   }
 }
+
+@media (max-width: 768px) {
+  #music-player {
+    left: 0 !important;
+    bottom: 3.875rem;
+    width: 100% !important;
+    height: 5rem;
+    padding: 0 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .cover_picture {
+    width: 3.15rem;
+    height: 3.15rem;
+    margin-right: 0;
+    border-radius: 0.45rem;
+  }
+
+  .song_info {
+    min-width: 0;
+    max-width: 24vw;
+    margin: 0;
+    gap: 0.2rem;
+  }
+
+  #song-name,
+  #artist-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #song-name {
+    font-size: clamp(0.72rem, 2.8vw, 0.9rem);
+  }
+
+  #artist-name {
+    font-size: clamp(0.6rem, 2.2vw, 0.75rem);
+  }
+
+  .music_control1 {
+    position: static;
+    transform: none;
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
+  .music_control1_top {
+    gap: 0.9rem;
+    margin: 0;
+  }
+
+  .music_control1_top img,
+  .music_control2 img,
+  .play_pause_button {
+    width: 1.35rem !important;
+    height: 1.35rem !important;
+  }
+
+  .music_control1_bottom {
+    display: none;
+  }
+
+  .music_control2 {
+    margin-left: 0;
+    gap: 0.55rem;
+  }
+
+  .queue_popup {
+    right: 0.75rem;
+    bottom: calc(8.875rem + env(safe-area-inset-bottom));
+    width: min(24rem, calc(100vw - 1.5rem));
+  }
+
+  .lyrics_popup {
+    width: min(36rem, calc(100vw - 1.5rem));
+    min-width: 0;
+    max-height: min(75vh, calc(100dvh - 2rem));
+  }
+}
+
+@media (max-width: 560px) {
+  .music_control2 .shuffle_button,
+  .music_control2 .loop_button,
+  .music_control2 .full_screen_button {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .song_info {
+    display: none;
+  }
+
+  .music_control1_top {
+    gap: 0.7rem;
+  }
+}

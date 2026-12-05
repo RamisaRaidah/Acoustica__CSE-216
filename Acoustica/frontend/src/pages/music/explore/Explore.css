@@ -227,3 +227,26 @@
 #explore-container .explore-see-all-btn:hover::after {
     width: 100%;
 }
+
+@media (max-width: 768px) {
+    #explore-container #explore-header {
+        margin-bottom: 3rem;
+    }
+
+    #explore-container .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+    }
+
+    #explore-container .explore-grid .explore-card {
+        min-height: 7rem;
+        padding: 0 1rem 0.85rem;
+        border-radius: 0.75rem;
+    }
+}
+
+@media (max-width: 420px) {
+    #explore-container .explore-grid {
+        grid-template-columns: 1fr;
+    }
+}

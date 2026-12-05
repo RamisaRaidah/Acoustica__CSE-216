@@ -60,7 +60,7 @@ export async function getMyProfilePicture(): Promise<{profile_picture: string}> 
 }
 
 export async function sendTheme(theme: string) {
-    api.request('/api/users/me/settings/theme', {
+    return api.request('/api/users/me/settings/theme', {
         method: 'PATCH',
         body: JSON.stringify({'theme': theme})
     });

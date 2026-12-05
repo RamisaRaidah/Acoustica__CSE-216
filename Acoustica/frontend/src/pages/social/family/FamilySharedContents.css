@@ -415,3 +415,21 @@
     font-size: 2rem;
     margin-right: 0.5rem;
 }
+
+@media (max-width: 768px) {
+    .fsc-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+    .fsc-card {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (max-width: 420px) {
+    .fsc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

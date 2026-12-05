@@ -9,7 +9,7 @@
     --family-color: #964f4f;
 }
 
-body.dark {
+html.dark {
     --bg-color: #0a0a0a;
     --text-color: #e8e8e8;
     --text-muted: #9ca3af;

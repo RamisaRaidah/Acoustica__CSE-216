@@ -1,7 +1,7 @@
 import Alert from "@/components/alert/TwoButtonAlert";
 import { useTheme } from "@/contexts/ThemeContext";
 import "@/pages/user/settings/Settings.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 
@@ -12,14 +12,11 @@ interface SettingsProps {
 
 export default function Settings({ isOpen, onClose }: SettingsProps) {
     const { theme, toggleTheme } = useTheme();
-    const [darkMode, setDarkMode] = useState(false);
     const [notifications, setNotifications] = useState(true);
     const [email, setEmail] = useState(false);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const navigate=useNavigate();
-    useEffect(() => {
-        if (theme === 'dark') setDarkMode(true);
-    }, []);
+    const darkMode = theme === 'dark';
 
     if (!isOpen) return null;
 
@@ -84,8 +81,9 @@ export default function Settings({ isOpen, onClose }: SettingsProps) {
                     <div className="settings_item">
                         <span className="settings_item_text">Dark mode</span>
                         <button
+                            type="button"
                             className={`settings_toggle ${darkMode ? 'settings_toggle--on' : 'settings_toggle--off'}`}
-                            onClick={() => { toggleTheme(); setDarkMode(m => !m) }}
+                            onClick={() => { void toggleTheme(); }}
                         >
                             <span className="settings_toggle_label">{darkMode ? 'On' : 'Off'}</span>
                             <span className="settings_toggle_knob" />
@@ -94,6 +92,7 @@ export default function Settings({ isOpen, onClose }: SettingsProps) {
                     <div className="settings_item">
                         <span className="settings_item_text">Notification</span>
                         <button
+                            type="button"
                             className={`settings_toggle ${notifications ? 'settings_toggle--on' : 'settings_toggle--off'}`}
                             onClick={() => setNotifications(p => !p)}
                         >
@@ -104,6 +103,7 @@ export default function Settings({ isOpen, onClose }: SettingsProps) {
                     <div className="settings_item">
                         <span className="settings_item_text">Email</span>
                         <button
+                            type="button"
                             className={`settings_toggle ${email ? 'settings_toggle--on' : 'settings_toggle--off'}`}
                             onClick={() => setEmail(p => !p)}
                         >

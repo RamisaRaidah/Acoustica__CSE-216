@@ -582,3 +582,29 @@
 #playlist-profile-container #share-playlist-btn:active {
     transform: scale(1);
 }
+
+@media (max-width: 768px) {
+    #playlist-profile-container #playlist-card-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    #playlist-profile-container #card-cover-picture {
+        grid-row: auto;
+        width: min(11rem, 52vw);
+        height: min(11rem, 52vw);
+        margin-inline: auto;
+    }
+    #playlist-profile-container #card-info,
+    #playlist-profile-container #playlist-meta,
+    #playlist-profile-container #playlist-creator {
+        align-items: center;
+        justify-content: center;
+    }
+    #playlist-profile-container #playlist-title {
+        font-size: clamp(2rem, 9vw, 3.5rem);
+    }
+    #playlist-profile-container #playlist-description {
+        width: min(100%, 32rem);
+        margin-inline: auto;
+    }
+}

@@ -149,7 +149,7 @@
     }
 
     .home-nav {
-        top: 25px;
+        top: 1.25rem;
         right: 5%;
         gap: 18px;
     }
@@ -159,8 +159,13 @@
     }
 
     .home-brand {
-        top: 17%;
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 0;
+        padding-top: 8rem;
         width: 100%;
+        transform: none;
     }
 
     .home-title {
@@ -173,15 +178,21 @@
 
     .home-subtitle {
         font-size: 0.75rem;
+        transform: none;
+        padding-inline: 1rem;
     }
 
     .home-left {
-        top: 55%;
-        right: 8%;
-        width: 220px;
+        position: relative;
+        top: auto;
+        right: auto;
+        width: min(85vw, 22rem);
+        margin: 5rem auto 0;
+        align-items: center;
     }
 
     .typewriter {
         font-size: 1.8rem;
+        text-align: center;
     }
 }

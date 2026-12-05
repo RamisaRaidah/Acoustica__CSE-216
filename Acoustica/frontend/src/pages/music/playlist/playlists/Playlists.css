@@ -298,3 +298,21 @@
 #playlist-container .see-all-btn:hover::after {
     width: 100%;
 }
+
+@media (max-width: 768px) {
+    #playlist-container .playlist-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    #playlist-container .playlist-card-play-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+}
+
+@media (max-width: 420px) {
+    #playlist-container .playlist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -116,13 +116,6 @@ function Onboarding(){
                     toggleTheme();
                 }
 
-                if (themeForm === 'dark') {
-                    document.body.classList.add('dark');
-                }
-                else {
-                    document.body.classList.remove('dark');
-                }
-
                 updateUser({ onboarding_done: true });
 
                 navigate('/dashboard');
@@ -150,8 +143,8 @@ function Onboarding(){
                 <img src={name_img} id="acoustica" alt="sign-up_name"></img>
             </div>
 
-             <div className="auth-left">
-                <Typewriter lines={["Discover", "your", "new favourites"]}></Typewriter>
+            <div className="auth-left">
+                <Typewriter lines={["Let the", "rhythm of", "your life soar"]} />
             </div>
 
             <div className="auth-card">

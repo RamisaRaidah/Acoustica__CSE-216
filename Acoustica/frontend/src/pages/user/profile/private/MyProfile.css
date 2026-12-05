@@ -239,3 +239,15 @@ html.dark {
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
+
+@media (max-width: 700px) {
+    .profile-layout,
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .identity-card {
+        max-width: 26rem;
+        margin-inline: auto;
+    }
+}
