@@ -479,115 +479,123 @@ def get_artist_stats(artist_id):
 
 ### get_smart_recommendations ###
 def get_smart_recommendations(prompt):
-    genres = execute_sql("SELECT genre_id, genre_name FROM genre", fetch_all=True)
-    moods = execute_sql("SELECT mood_id, mood_name FROM mood", fetch_all=True)
-    languages = execute_sql("SELECT language_id, language_name FROM language", fetch_all=True)
-    instruments = execute_sql("SELECT instrument_id, instrument_name FROM instrument", fetch_all=True)
-    artists = execute_sql("SELECT artist_id, stage_name FROM artist", fetch_all=True)
+    if not isinstance(prompt, str) or not prompt.strip():
+        return {"error": "Tell us what you'd like to listen to."}, 400
 
-    response = generate_response(prompt)
+    # filter name -> (table, id column, name column)
+    sources = {
+        "genres": ("genre", "genre_id", "genre_name"),
+        "moods": ("mood", "mood_id", "mood_name"),
+        "languages": ("language", "language_id", "language_name"),
+        "instruments": ("instrument", "instrument_id", "instrument_name"),
+        "artists": ("artist", "artist_id", "stage_name"),
+    }
+
+    catalog = {}
+    for field, (table, id_col, name_col) in sources.items():
+        rows = execute_sql(f"SELECT {id_col}, {name_col} FROM {table}", fetch_all=True)
+        if rows is False:
+            return {"error": "couldn't fetch data"}, 500
+        catalog[field] = rows or []
 
     try:
+        response = generate_response(
+            prompt,
+            {field: [row[sources[field][2]] for row in rows] for field, rows in catalog.items()}
+        )
         filters = json.loads(response)
-    except (json.JSONDecodeError, TypeError):
-        filters = {}
+        if not isinstance(filters, dict):
+            raise ValueError("Gemini did not return a JSON object")
+    except Exception as e:
+        logging.exception(f"Smart recommendation agent failed: {e}")
+        return {"error": "The recommendation assistant is unavailable. Please try again shortly."}, 503
 
-    selected_genres = [fuzzy_match(g, genres, "genre_name")["genre_id"] for g in (filters.get("genres") or []) if fuzzy_match(g, genres, "genre_name")] or genres
-    selected_moods = [fuzzy_match(m, moods, "mood_name")["mood_id"] for m in (filters.get("moods") or []) if fuzzy_match(m, moods, "mood_name")] or moods
-    selected_languages = [fuzzy_match(l, languages, "language_name")["language_id"] for l in (filters.get("languages") or []) if fuzzy_match(l, languages, "language_name")] or languages
-    selected_instruments = [fuzzy_match(i, instruments, "instrument_name")["instrument_id"] for i in (filters.get("instruments") or []) if fuzzy_match(i, instruments, "instrument_name")] or instruments
-    selected_artists = [fuzzy_match(a, artists, "stage_name")["artist_id"] for a in (filters.get("artists") or []) if fuzzy_match(a, artists, "stage_name")] or artists
-    
-    logging.info(filters.get("genres"))
-    logging.info(filters.get("moods"))
-    logging.info(filters.get("languages"))
-    logging.info(filters.get("instruments"))
-    logging.info(filters.get("artists"))
+    logging.info(f"Smart recommendation filters: {filters}")
 
-    where_clauses = []
-    params = []
+    requested, matched = {}, {}
+    for field, (_, id_col, name_col) in sources.items():
+        requested[field] = filters.get(field) or []
+        found = (fuzzy_match(name, catalog[field], name_col) for name in requested[field])
+        matched[field] = list({row[id_col] for row in found if row})
 
-    if filters.get("languages"):
-        where_clauses.append("l.language_id IN %s")
-        params.append(tuple(selected_languages))
+    where_clauses, where_params = [], []
 
-    if filters.get("artists"):
-        where_clauses.append("sa.artist_id IN %s")
-        params.append(tuple(selected_artists))
+    # Language and artist are hard filters. If the user asked for one we don't
+    # have, return nothing instead of unrelated songs.
+    if requested["languages"]:
+        if not matched["languages"]:
+            return [], 200
+        where_clauses.append("s.language_id = ANY(%s)")
+        where_params.append(matched["languages"])
 
-    where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
+    if requested["artists"]:
+        if not matched["artists"]:
+            return [], 200
+        where_clauses.append(
+            "EXISTS (SELECT 1 FROM song_artist sa WHERE sa.song_id = s.song_id AND sa.artist_id = ANY(%s))"
+        )
+        where_params.append(matched["artists"])
 
-    score_parts = []
+    # Genre, mood and instrument are soft filters: one point per matching tag.
+    score_parts, score_params = [], []
+    for field, table, id_col in (
+        ("genres", "song_genre", "genre_id"),
+        ("moods", "song_mood", "mood_id"),
+        ("instruments", "song_instrument", "instrument_id"),
+    ):
+        if matched[field]:
+            score_parts.append(
+                f"(SELECT COUNT(*) FROM {table} t WHERE t.song_id = s.song_id AND t.{id_col} = ANY(%s))"
+            )
+            score_params.append(matched[field])
 
-    if filters.get("genres"):
-        ids = ", ".join(str(g) for g in selected_genres)
-        score_parts.append(f"(sg.genre_id IN ({ids}))::int")
-
-    if filters.get("moods"):
-        ids = ", ".join(str(m) for m in selected_moods)
-        score_parts.append(f"(sm.mood_id IN ({ids}))::int")
-
-    if filters.get("instruments"):
-        ids = ", ".join(str(i) for i in selected_instruments)
-        score_parts.append(f"(si.instrument_id IN ({ids}))::int")
+    # Nothing usable to search by.
+    if not where_clauses and not score_parts:
+        return [], 200
 
     score_sql = " + ".join(score_parts) if score_parts else "0"
+    where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
+    min_score_sql = "WHERE r.score > 0" if score_parts else ""
 
     command = f"""
-        SELECT 
-            s.song_id, 
-            s.title, 
-            s.album_id, 
-            a.title album_title, 
-            s.language_id, 
-            l.language_name language, 
-            s.length, 
-            s.release_date,
-            s.play_count, 
-            a.owner_id, 
-            ar.stage_name owner_name, 
-            s.asset_id
-        FROM 
-            song s
+        SELECT r.song_id, r.title, r.album_id, r.album_title, r.language_id, r.language,
+               r.length, r.release_date, r.play_count, r.owner_id, r.owner_name, r.asset_id
+        FROM (
+            SELECT
+                s.song_id,
+                s.title,
+                s.album_id,
+                a.title AS album_title,
+                s.language_id,
+                l.language_name AS language,
+                s.length,
+                s.release_date,
+                s.play_count,
+                a.owner_id,
+                ar.stage_name AS owner_name,
+                s.asset_id,
+                {score_sql} AS score
+            FROM song s
             JOIN album a ON (s.album_id = a.album_id)
             JOIN artist ar ON (a.owner_id = ar.artist_id)
             JOIN language l ON (s.language_id = l.language_id)
-            JOIN song_artist sa ON (s.song_id = sa.song_id)
-            JOIN song_genre sg ON (s.song_id = sg.song_id)
-            JOIN song_mood sm ON (s.song_id = sm.song_id)
-            JOIN song_instrument si ON (s.song_id = si.song_id)
-        {where_sql}
-        GROUP BY 
-            s.song_id, 
-            s.title, 
-            s.album_id, 
-            a.title, 
-            s.language_id, 
-            l.language_name, 
-            s.length, 
-            s.release_date,
-            s.play_count, 
-            a.owner_id, 
-            ar.stage_name, 
-            s.asset_id
-        HAVING MAX({score_sql}) > 0
-        ORDER BY MAX({score_sql}) DESC, s.play_count DESC
+            {where_sql}
+        ) r
+        {min_score_sql}
+        ORDER BY r.score DESC, r.play_count DESC
         LIMIT 15
     """
 
-    result = execute_sql(command, params, fetch_all = True)
+    result = execute_sql(command, score_params + where_params, fetch_all = True)
 
     if result is False:
         return {"error": "couldn't fetch data"}, 500
-    elif result is None:
-        return [], 200
-    else:
-        return result, 200
+    return result or [], 200
 
 ### Helper functions ###
 def fuzzy_match(name, items, key):
-    names = [i[key] for i in items]
-    matches = difflib.get_close_matches(name.lower(), [n.lower() for n in names], n = 1, cutoff = 0.6)
-    if matches:
-        return next((i for i in items if i[key].lower() == matches[0]), None)
-    return None
+    if not isinstance(name, str):
+        return None
+    lookup = {i[key].lower(): i for i in items}
+    matches = difflib.get_close_matches(name.strip().lower(), list(lookup), n = 1, cutoff = 0.8)
+    return lookup[matches[0]] if matches else None

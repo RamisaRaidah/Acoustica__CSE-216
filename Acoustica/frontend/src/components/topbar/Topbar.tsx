@@ -1,16 +1,16 @@
-import '@/components/topbar/Topbar.css';
-import { useEffect, useRef, useState } from "react";
-import { useAuth } from '@/contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import { getSmartRecommendations } from '@/services/analytics_service/analytics';
-import Searchbar from '@/components/searchbar/Searchbar';
 import ai_button_img from '@/assets/images/Topbar_Buttons/AI_Button.png';
-import Notifications from '@/components/notifications/Notifications';
 import explore_button_img from "@/assets/images/Topbar_Buttons/Explore_Button.png";
-import { SongInfo } from '@/services/music_service/songs';
 import Alert from '@/components/alert/TwoButtonAlert';
+import Notifications from '@/components/notifications/Notifications';
+import Searchbar from '@/components/searchbar/Searchbar';
+import '@/components/topbar/Topbar.css';
+import { useAuth } from '@/contexts/AuthContext';
 import { useMusic } from '@/contexts/MusicContext';
 import SongProfile from '@/pages/music/song/song_profile/SongProfile';
+import { getSmartRecommendations } from '@/services/analytics_service/analytics';
+import { SongInfo } from '@/services/music_service/songs';
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from 'react-router-dom';
 
 export default function ListenerTopbar() {
     const { user } = useAuth();
@@ -24,6 +24,7 @@ export default function ListenerTopbar() {
     const [aiPopupOpen, setAiPopupOpen] = useState<boolean>(false);
     const [alert, setAlert] = useState<string>("");
     const [prompt, setPrompt] = useState<string>("");
+    const [aiMessage, setAiMessage] = useState<string>("");
     const [selectedSongId, setSelectedSongId] = useState<number | null>(null);
     const aiPopupRef = useRef<HTMLDivElement>(null);
 
@@ -68,10 +69,15 @@ export default function ListenerTopbar() {
         if (!prompt.trim()) return;
         setLoading(true);
         setRecommendedSongs([]);
+        setAiMessage("");
         getSmartRecommendations(prompt).then((songs) => {
             setRecommendedSongs(songs);
+            if (songs.length === 0) setAiMessage("No matching songs found. Try another mood, language or artist.");
             setLoading(false);
-        }).catch(() => setLoading(false));
+        }).catch((error: Error) => {
+            setAiMessage(error.message);
+            setLoading(false);
+        });
     };
 
     return (
@@ -136,6 +142,8 @@ export default function ListenerTopbar() {
                                 ) : 'Submit'}
                             </button>
                         </div>
+
+                        {aiMessage && <div className="ai-results-header">{aiMessage}</div>}
 
                         {(recommendedSongs.length > 0 || loading) && (
                             <div className="ai-popup-results">
