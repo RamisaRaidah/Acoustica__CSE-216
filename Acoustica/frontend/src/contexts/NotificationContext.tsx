@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '@/services/config';
 import { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { useAuth } from './AuthContext';
 
@@ -29,7 +30,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             eventSourceRef.current.close();
         }
 
-        const es = new EventSource(`/api/notifications/stream?token=${user.token}`);
+        const es = new EventSource(`${API_BASE_URL.replace(/\/$/, '')}/api/notifications/stream?token=${user.token}`);
 
         es.onmessage = (e) => {
             try {

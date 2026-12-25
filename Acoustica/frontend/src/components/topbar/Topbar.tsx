@@ -16,7 +16,7 @@ export default function ListenerTopbar() {
     const { user } = useAuth();
     const navigate = useNavigate();
     const { profile_picture } = useAuth();
-    const { playSong, addToQueue } = useMusic();
+    // const { playSong, addToQueue } = useMusic();
     const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
     const profileWrapperRef = useRef<HTMLDivElement>(null);
     const [recommendedSongs, setRecommendedSongs] = useState<SongInfo[]>([]);
@@ -95,109 +95,111 @@ export default function ListenerTopbar() {
 
             <div className="topbar_center">
                 <Searchbar prompt={user?.user_type === 'listener' ? 'Explore. Discover. Repeat.' : 'Search...'} song album artist />
-                {user?.user_type === "listener" && <div
-                    className='topbar-button'
-                    onClick={() => {
-                        if (user?.listener_type === 'free') {
-                            setAlert("Please subscribe to unlock smart recommendations.");
-                        } else {
-                            setAiPopupOpen(true);
-                        }
-                    }}
-                >
-                    <img src={ai_button_img} className="icon" />
-                </div>}
+                {/* <>
+                    {user?.user_type === "listener" && <div
+                        className='topbar-button'
+                        onClick={() => {
+                            if (user?.listener_type === 'free') {
+                                setAlert("Please subscribe to unlock smart recommendations.");
+                            } else {
+                                setAiPopupOpen(true);
+                            }
+                        }}
+                    >
+                        <img src={ai_button_img} className="icon" />
+                    </div>}
 
-                {aiPopupOpen && (
-                    <div className="ai-popup" ref={aiPopupRef}>
-                        <div className="ai-popup-header">
-                            <span className="ai-popup-title">Explain and Explore</span>
-                        </div>
+                    {aiPopupOpen && (
+                        <div className="ai-popup" ref={aiPopupRef}>
+                            <div className="ai-popup-header">
+                                <span className="ai-popup-title">Explain and Explore</span>
+                            </div>
 
-                        <textarea
-                            className="ai-popup-textarea"
-                            placeholder="What's your listening mood today...?"
-                            value={prompt}
-                            onChange={(e) => setPrompt(e.target.value)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' && !e.shiftKey) {
-                                    e.preventDefault();
-                                    handleAiSubmit();
-                                }
-                            }}
-                            rows={4}
-                            autoFocus
-                        />
+                            <textarea
+                                className="ai-popup-textarea"
+                                placeholder="What's your listening mood today...?"
+                                value={prompt}
+                                onChange={(e) => setPrompt(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' && !e.shiftKey) {
+                                        e.preventDefault();
+                                        handleAiSubmit();
+                                    }
+                                }}
+                                rows={4}
+                                autoFocus
+                            />
 
-                        <div className="ai-popup-submit-row">
-                            <button
-                                className="ai-popup-submit"
-                                onClick={handleAiSubmit}
-                                disabled={loading || !prompt.trim()}
-                            >
-                                {loading ? (
-                                    <span className="ai-loading-dots">
-                                        <span /><span /><span />
-                                    </span>
-                                ) : 'Submit'}
-                            </button>
-                        </div>
-
-                        {aiMessage && <div className="ai-results-header">{aiMessage}</div>}
-
-                        {(recommendedSongs.length > 0 || loading) && (
-                            <div className="ai-popup-results">
-                                <div className="ai-results-header">Recommended for you</div>
-
-                                {loading && (
-                                    <div className="ai-results-loading">
+                            <div className="ai-popup-submit-row">
+                                <button
+                                    className="ai-popup-submit"
+                                    onClick={handleAiSubmit}
+                                    disabled={loading || !prompt.trim()}
+                                >
+                                    {loading ? (
                                         <span className="ai-loading-dots">
                                             <span /><span /><span />
                                         </span>
-                                    </div>
-                                )}
+                                    ) : 'Submit'}
+                                </button>
+                            </div>
 
-                                {recommendedSongs.map((song) => (
-                                    <div
-                                        key={song.song_id}
-                                        className="search_item search_item_song ai-result-item"
-                                        onClick={() => {
-                                            if (song?.song_id !== undefined) {
-                                                setSelectedSongId(song.song_id);
-                                                setAiPopupOpen(false);
-                                            }
-                                        }}
-                                    >
-                                        {user?.user_type === "listener" && <div
-                                            className="play_button"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                addToQueue(song.song_id, true);
-                                                playSong({ song_id: song.song_id, progress: 0, playing: true });
-                                                setAiPopupOpen(false);
+                            {aiMessage && <div className="ai-results-header">{aiMessage}</div>}
+
+                            {(recommendedSongs.length > 0 || loading) && (
+                                <div className="ai-popup-results">
+                                    <div className="ai-results-header">Recommended for you</div>
+
+                                    {loading && (
+                                        <div className="ai-results-loading">
+                                            <span className="ai-loading-dots">
+                                                <span /><span /><span />
+                                            </span>
+                                        </div>
+                                    )}
+
+                                    {recommendedSongs.map((song) => (
+                                        <div
+                                            key={song.song_id}
+                                            className="search_item search_item_song ai-result-item"
+                                            onClick={() => {
+                                                if (song?.song_id !== undefined) {
+                                                    setSelectedSongId(song.song_id);
+                                                    setAiPopupOpen(false);
+                                                }
                                             }}
                                         >
-                                            ▶
-                                        </div>}
-                                        <div className="search_item_text">
-                                            <span className="search_item_title">{song.title}</span>
-                                            <span
-                                                className="search_item_artist_name"
+                                            {user?.user_type === "listener" && <div
+                                                className="play_button"
                                                 onClick={(e) => {
                                                     e.stopPropagation();
-                                                    navigate(`/artists/${song.owner_id}`);
+                                                    addToQueue(song.song_id, true);
+                                                    playSong({ song_id: song.song_id, progress: 0, playing: true });
                                                     setAiPopupOpen(false);
                                                 }}
                                             >
-                                                {song.owner_name}
-                                            </span>
+                                                ▶
+                                            </div>}
+                                            <div className="search_item_text">
+                                                <span className="search_item_title">{song.title}</span>
+                                                <span
+                                                    className="search_item_artist_name"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        navigate(`/artists/${song.owner_id}`);
+                                                        setAiPopupOpen(false);
+                                                    }}
+                                                >
+                                                    {song.owner_name}
+                                                </span>
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                )}
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </> */}
             </div>
 
             <div className="topbar_right">

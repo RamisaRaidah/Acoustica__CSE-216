@@ -1,14 +1,13 @@
-from flask import json
-from storage_service.services import storage
-from db import execute_sql
+import difflib
 import logging
+import random
 import sys
 
+from db import execute_sql
+from flask import json
 from flask_jwt_extended import get_jwt_identity
+from storage_service.services import storage
 from utils.ai_agent import generate_response
-
-import random
-import difflib
 
 logging.basicConfig(
     level = logging.INFO,

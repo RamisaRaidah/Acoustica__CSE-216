@@ -1,7 +1,8 @@
 import json
 import os
-from google import genai
+
 from dotenv import load_dotenv
+from google import genai
 
 load_dotenv()
 
