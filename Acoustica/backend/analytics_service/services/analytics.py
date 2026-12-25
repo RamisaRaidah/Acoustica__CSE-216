@@ -384,6 +384,23 @@ def get_instrument_recommended_songs(instrument_id):
     else:
         return result, 200
     
+### add_cover_picture_urls ###
+def add_cover_picture_urls(songs):
+    rows = execute_sql("""
+        SELECT s.song_id, al.cover_picture
+        FROM song s JOIN album al ON al.album_id = s.album_id
+        WHERE s.song_id = ANY(%s)
+    """, ([song["song_id"] for song in songs],), fetch_all = True)
+
+    # If this lookup fails, the songs are still returned, just without covers
+    covers = {row["song_id"]: row["cover_picture"] for row in (rows or [])}
+
+    for song in songs:
+        cover_picture = covers.get(song["song_id"])
+        song["cover_picture_url"] = storage.generate_signed_url(cover_picture) if cover_picture else None
+
+    return songs
+
 ### get_artist_trending_songs_ ###
 def get_artist_trending_songs(artist_id):
     result = execute_sql("SELECT * FROM fn_get_trending_songs(5, NULL, NULL , NULL , NULL,  %s)", (artist_id,), fetch_all = True)
@@ -393,7 +410,7 @@ def get_artist_trending_songs(artist_id):
     elif result is None:
         return [], 200
     else:
-        return result, 200
+        return add_cover_picture_urls(result), 200
 
 ### get_artist_popular_songs ###
 def get_artist_popular_songs(artist_id):
@@ -404,7 +421,7 @@ def get_artist_popular_songs(artist_id):
     elif result is None:
         return [], 200
     else:
-        return result, 200
+        return add_cover_picture_urls(result), 200
     
 
 ##################### Artist Public Profile page Stats #####################

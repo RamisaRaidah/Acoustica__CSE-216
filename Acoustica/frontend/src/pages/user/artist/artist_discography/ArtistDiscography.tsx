@@ -159,7 +159,7 @@ function Discography() {
     const toMediaFromSongInfo = (s: SongInfo): MediaItem => ({
         id: s.song_id,
         title: s.title,
-        coverUrl: null,
+        coverUrl: s.cover_picture_url ?? null,
         sublabel: s.owner_name,
         isTrending: true,
     });

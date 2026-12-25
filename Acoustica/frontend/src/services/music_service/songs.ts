@@ -21,6 +21,7 @@ export interface SongInfo {
     owner_id: number;
     owner_name: string;
     asset_id:number;
+    cover_picture_url?: string | null;
 }
 
 
