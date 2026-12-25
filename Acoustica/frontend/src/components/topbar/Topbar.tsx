@@ -6,9 +6,7 @@ import { getSmartRecommendations } from '@/services/analytics_service/analytics'
 import Searchbar from '@/components/searchbar/Searchbar';
 import ai_button_img from '@/assets/images/Topbar_Buttons/AI_Button.png';
 import Notifications from '@/components/notifications/Notifications';
-import shop_button_img from "@/assets/images/Topbar_Buttons/Shop_Button.png";
 import explore_button_img from "@/assets/images/Topbar_Buttons/Explore_Button.png";
-import wallet_button_img from "@/assets/images/Topbar_Buttons/Wallet_Button.png";
 import { SongInfo } from '@/services/music_service/songs';
 import Alert from '@/components/alert/TwoButtonAlert';
 import { useMusic } from '@/contexts/MusicContext';
@@ -195,11 +193,6 @@ export default function ListenerTopbar() {
             </div>
 
             <div className="topbar_right">
-                {/* {user?.user_type === 'listener' && (
-                    <div className='topbar-button' onClick={() => navigate('/explore')}>
-                        <img src={explore_button_img} className="icon" />Explore
-                    </div>
-                )} */}
                 {/* {user?.user_type === 'artist' && (
                     <div className='topbar-button'><img src={wallet_button_img} className="icon" />Wallet</div>
                 )} */}
