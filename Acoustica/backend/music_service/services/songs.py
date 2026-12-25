@@ -562,7 +562,7 @@ def compress_audio(file) -> io.BytesIO:
 
     try:
         process = subprocess.run(
-            ["ffmpeg", "-i", "pipe:0", "-c:a", "libmp3lame", "-b:a", "192k", "-f", "mp3", "pipe:1"],
+            ["ffmpeg", "-i", "pipe:0", "-vn", "-c:a", "libmp3lame", "-b:a", "192k", "-f", "mp3", "pipe:1"],
             input=input_bytes,
             capture_output=True,
             check=True
