@@ -1,2 +1,2 @@
-frontend: https://acoustica-zeta.vercel.app
+frontend: https://acoustica-4349.vercel.app
 backend: https://acoustica-rgko.onrender.com
