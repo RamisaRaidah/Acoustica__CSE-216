@@ -62,7 +62,7 @@ app.register_blueprint(storage.storage_bp)
 app.register_blueprint(notifications.notifications_bp)
 app.register_blueprint(connections.connections_bp)
 
-@app.get("/api/health")
+@app.get("/health")
 def health():
     return jsonify({"status": "ok"}), 200
 
