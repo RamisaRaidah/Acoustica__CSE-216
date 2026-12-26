@@ -1,12 +1,13 @@
-import psycopg2
-from psycopg2.extras import RealDictCursor
-import os
-from dotenv import load_dotenv
 import logging
-import sqlparse
-import urllib.parse as up
+import os
 import sys
+import urllib.parse as up
+
+import psycopg2
+import sqlparse
+from dotenv import load_dotenv
 from psycopg2 import pool
+from psycopg2.extras import RealDictCursor
 
 load_dotenv()
 
@@ -80,7 +81,7 @@ def init_connection_pool():
     result = up.urlparse(database_url)
 
     try:
-        connection_pool = pool.SimpleConnectionPool(
+        connection_pool = pool.ThreadedConnectionPool(
             minconn=1,
             maxconn=10,
             dbname=result.path[1:],
@@ -88,7 +89,12 @@ def init_connection_pool():
             password=result.password,
             host=result.hostname,
             port=result.port,
-            sslmode="require"
+            sslmode="require",
+            connect_timeout=10,
+            keepalives=1,
+            keepalives_idle=30,
+            keepalives_interval=10,
+            keepalives_count=3
         )
         logging.info("Connection pool initialized")
     except Exception as e:

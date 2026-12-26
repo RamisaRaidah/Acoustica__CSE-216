@@ -1,5 +1,5 @@
-import { API_BASE_URL } from '@/services/config';
-import { createContext, useContext, useEffect, useState, useRef } from 'react';
+import api from '@/services/api';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
 
 export interface Notification {
@@ -21,47 +21,39 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
     const { user } = useAuth();
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [unreadCount, setUnreadCount] = useState(0);
-    const eventSourceRef = useRef<EventSource | null>(null);
 
+    // Short polling instead of a live stream: each stream held a backend thread forever.
     useEffect(() => {
         if (!user?.token) return;
+        let stopped = false;
 
-        if (eventSourceRef.current) {
-            eventSourceRef.current.close();
-        }
-
-        const es = new EventSource(`${API_BASE_URL.replace(/\/$/, '')}/api/notifications/stream?token=${user.token}`);
-
-        es.onmessage = (e) => {
+        async function load() {
+            if (document.hidden) return;
             try {
-                const data = JSON.parse(e.data);
+                const data = await api.request('/api/notifications');
+                if (stopped) return;
                 setNotifications(data.notifications);
                 setUnreadCount(data.unread_count);
-            } catch (err) {
-                console.error('Failed to parse notification:', err);
+            } catch {
+                // api.request already logs it; the next poll tries again
             }
-        };
+        }
 
-        es.onerror = () => {
-            es.close();
-        };
-
-        eventSourceRef.current = es;
+        load();
+        const interval = setInterval(load, 30000);
+        document.addEventListener('visibilitychange', load);
 
         return () => {
-            es.close();
+            stopped = true;
+            clearInterval(interval);
+            document.removeEventListener('visibilitychange', load);
         };
     }, [user?.token]);
 
     const markAllRead = async () => {
         if (!user?.token) return;
         try {
-            await fetch('/api/notifications/mark-read', {
-                method: 'POST',
-                headers: {
-                    Authorization: `Bearer ${user.token}`
-                }
-            });
+            await api.request('/api/notifications/mark-read', { method: 'POST' });
             setUnreadCount(0);
             setNotifications(prev =>
                 prev.map(n => ({ ...n, is_read: true }))

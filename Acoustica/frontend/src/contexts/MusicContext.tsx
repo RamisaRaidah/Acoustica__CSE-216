@@ -178,23 +178,28 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         async function init() {
-            if (song_play_status) {
-                setSongPlayStatus({ ...song_play_status, playing: false });
-                localStorage.setItem("song", JSON.stringify({ ...song_play_status, playing: false }));
-            } else {
-                const res = await getLastListening();
-                if (res.song_id !== -1) {
-                    const lastSong: SongPlayStatus = {
-                        song_id: res.song_id,
-                        progress: res.progress,
-                        playing: false
-                    };
-                    setSongPlayStatus(lastSong);
-                    localStorage.setItem("song", JSON.stringify(lastSong));
+            try {
+                if (song_play_status) {
+                    setSongPlayStatus({ ...song_play_status, playing: false });
+                    localStorage.setItem("song", JSON.stringify({ ...song_play_status, playing: false }));
+                } else {
+                    const res = await getLastListening();
+                    if (res.song_id !== -1) {
+                        const lastSong: SongPlayStatus = {
+                            song_id: res.song_id,
+                            progress: res.progress,
+                            playing: false
+                        };
+                        setSongPlayStatus(lastSong);
+                        localStorage.setItem("song", JSON.stringify(lastSong));
+                    }
                 }
+            } catch (err) {
+                console.error("Could not restore the last song:", err);
+            } finally {
+                setInitialized(true);
+                setLoading(false);
             }
-            setInitialized(true);
-            setLoading(false);
         }
         init();
     }, []);
@@ -224,13 +229,11 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         }
 
         async function check() {
-            const res = await getDailyStreamTime();
-            console.log(res.stream_time);
-            if (res.stream_time >= FREE_LIMIT) {
-                setLimitReached(true);
-            }
-            else {
-                setLimitReached(false);
+            try {
+                const res = await getDailyStreamTime();
+                setLimitReached(res.stream_time >= FREE_LIMIT);
+            } catch {
+                // keep the previous value; the next check tries again
             }
         }
         check();

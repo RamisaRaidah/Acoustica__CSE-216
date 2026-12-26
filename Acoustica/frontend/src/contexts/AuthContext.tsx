@@ -63,16 +63,22 @@ export function AuthProvider ({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         async function fetchProfilePicture() {
-            const response = await getMyProfilePicture();
-            if(response.profile_picture !== "null"){
-                setProfilePicture(response.profile_picture);
-            }
-            else {
+            try {
+                const response = await getMyProfilePicture();
+                if(response.profile_picture !== "null"){
+                    setProfilePicture(response.profile_picture);
+                }
+                else {
+                    setProfilePicture(default_profile_picture);
+                }
+            } catch {
                 setProfilePicture(default_profile_picture);
+            } finally {
+                setLoading(false);
             }
-            setLoading(false);
         }
         if (user) fetchProfilePicture();
+        else setLoading(false);
     }, [user]);
 
     return (
